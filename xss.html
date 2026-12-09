@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>CSP check</title>
+  <p id="result">Inline script blocked. The original text is still visible.</p>
+  <!-- Fixed teaching fixture. Express serves this page with the lab CSP. -->
+  <script>document.getElementById('result').textContent = 'Inline script ran.';</script>
+</html>

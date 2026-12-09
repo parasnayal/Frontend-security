@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --color-ink: #162438;
+  --color-muted: #4c5e73;
+  --color-line: #dce5ee;
+}
+
+@layer base {
+  body { @apply bg-slate-50 font-sans text-ink antialiased; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-wait opacity-60; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-blue-600; }
+}
+
+@layer components {
+  .app-shell { @apply min-h-screen lg:grid lg:grid-cols-[245px_1fr]; }
+  .sidebar { @apply flex flex-col gap-5 bg-[#101923] px-5 py-6 text-slate-200 lg:gap-10 lg:py-8; }
+  .brand { @apply flex items-center gap-3 px-1; }
+  .brand strong { @apply block text-base font-semibold text-white; }
+  .brand span { @apply block text-xs text-slate-400; }
+  .brand-icon { @apply grid size-10 shrink-0 place-items-center rounded-lg bg-[#213449] text-[#9fd8f3]; }
+  .sidebar nav { @apply flex flex-wrap gap-2 lg:block; }
+  .nav-label { @apply mb-2 block w-full px-1 text-[10px] font-semibold tracking-widest text-slate-400; }
+  .nav { @apply flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-slate-800 lg:mb-1 lg:w-full; }
+  .nav.active { @apply bg-[#26394d] font-semibold text-white; }
+  .sidebar-footer { @apply mt-auto hidden items-center gap-2 border-t border-slate-700 px-2 pt-5 text-xs text-slate-400 lg:flex; }
+  .dot { @apply size-2 rounded-full bg-emerald-400; }
+  .workspace { @apply min-w-0; }
+  .topbar { @apply flex min-h-16 items-center justify-between gap-4 border-b border-line bg-white px-5 sm:px-8; }
+  .topbar > span { @apply flex items-center gap-2 text-sm font-semibold; }
+  .topbar > span svg { @apply text-sky-700; }
+  .content { @apply mx-auto max-w-[1600px] px-5 py-8 sm:px-8; }
+  .intro { @apply mb-6; }
+  h1 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+  .intro p, .sign-in p { @apply mt-2 text-muted; }
+  .panel { @apply min-w-0 rounded-xl border border-line bg-white shadow-xs; }
+  .sign-in { @apply mx-auto mt-12 max-w-lg p-8; }
+  .sign-in h1 { @apply mt-5; }
+  .sign-in .button { @apply mt-6; }
+  .workspace-grid { @apply grid gap-5 xl:grid-cols-[minmax(0,1fr)_255px]; }
+  .lessons { @apply grid min-w-0 gap-4; }
+  .composer { @apply grid justify-items-start gap-2.5 p-4; }
+  .composer label { @apply font-semibold; }
+  textarea { @apply w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm; }
+  .comparison { @apply grid gap-4 md:grid-cols-2; }
+  .comparison-card { @apply flex flex-col items-start gap-3 border-t-4 px-4 py-5; }
+  .vulnerable { @apply border-t-red-400; }
+  .protected { @apply border-t-emerald-500; }
+  .mode { @apply flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold; }
+  .mode svg { @apply shrink-0; }
+  .vulnerable .mode { @apply bg-red-50 text-red-800; }
+  .protected .mode { @apply bg-emerald-50 text-emerald-800; }
+  h2 { @apply text-lg font-semibold leading-tight; }
+  .comparison-card p, .profile p { @apply text-sm text-muted; }
+  .preview { @apply w-full min-w-0 rounded-lg border border-line bg-slate-50 p-3 text-sm break-words whitespace-pre-wrap; }
+  .comparison-card pre { @apply w-full overflow-x-auto rounded-lg bg-[#172535] p-3 text-[11px] leading-relaxed text-slate-100; }
+  .button { @apply inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors; }
+  .primary { @apply border-blue-800 bg-blue-800 text-white hover:bg-blue-900; }
+  .secondary { @apply border-slate-300 bg-white text-ink hover:bg-slate-100; }
+  .risk { @apply border-red-200 bg-red-50 text-red-800 hover:bg-red-100; }
+  .activity { @apply self-start p-4; }
+  .activity h2 { @apply flex items-center gap-2 border-b border-line pb-3; }
+  .activity h2 svg { @apply text-sky-700; }
+  .activity li { @apply grid gap-1.5 border-b border-line py-3 text-sm; }
+  .activity li code { @apply w-fit rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-700; }
+  .activity p, .activity-note, .teaching-note { @apply text-sm text-muted; }
+  .activity p, .activity-note, .teaching-note { @apply mt-4; }
+  .activity-note { @apply flex items-center gap-2 text-xs; }
+  .activity-note svg { @apply shrink-0; }
+  .profile { @apply mb-5 flex flex-wrap items-center justify-between gap-4 p-4; }
+  .eyebrow { @apply block pb-1 text-[10px] font-bold tracking-widest text-muted; }
+  .theme-flow { @apply flex items-center gap-4 text-slate-500; }
+  .theme-flow span { @apply block text-xs; }
+  .theme-flow strong { @apply block text-ink; }
+  .theme-flow strong.dark-theme { @apply w-fit rounded bg-slate-800 px-1.5 text-white; }
+  .toggle { @apply flex items-center gap-2 text-sm; }
+  .toggle input { @apply size-4 accent-emerald-700; }
+  iframe { @apply h-20 w-full rounded-lg border border-line bg-slate-50; }
+  .error { @apply mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-red-900; }
+}
